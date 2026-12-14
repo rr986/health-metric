@@ -1,31 +1,38 @@
-function trainMLP(dataset) {
-  // Mock training: return static weights and biases
-  return {
-    weights: {
-      layer1: {
-        trestbps: 0.3,
-        chol: 0.2,
-        thalach: 0.5
-      },
-      bias1: 0.1,
-      output: {
-        node: [0.6, -0.4, 0.3],  // weights for a single output node
-        bias: 0.2
-      }
-    }
+const { FEATURES, validateDataset, randomGenerator } = require('./training');
+const sigmoid = x => 1 / (1 + Math.exp(-Math.max(-50, Math.min(50, x))));
+function forward(model, input) {
+  const x = FEATURES.map(feature => input[feature]);
+  const hidden = model.weights.map((row, j) => Math.tanh(row.reduce((sum, weight, i) => sum + weight * x[i], model.biases[j])));
+  return { x, hidden, output: sigmoid(hidden.reduce((sum, value, j) => sum + value * model.outputWeights[j], model.outputBias)) };
+}
+function trainMLP(dataset, { seed = 546, epochs = 250 } = {}) {
+  validateDataset(dataset);
+  const random = randomGenerator(seed);
+  const model = {
+    weights: Array.from({ length: 6 }, () => FEATURES.map(() => random() - 0.5)),
+    biases: Array(6).fill(0),
+    outputWeights: Array.from({ length: 6 }, () => random() - 0.5),
+    outputBias: 0,
   };
+  const rows = [...dataset];
+  for (let epoch = 0; epoch < epochs; epoch++) {
+    for (let i = rows.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [rows[i], rows[j]] = [rows[j], rows[i]];
+    }
+    for (const row of rows) {
+      const { x, hidden, output } = forward(model, row.data);
+      const error = output - Number(row.label);
+      for (let j = 0; j < hidden.length; j++) {
+        const delta = error * model.outputWeights[j] * (1 - hidden[j] ** 2);
+        for (let i = 0; i < x.length; i++) model.weights[j][i] -= 0.03 * delta * x[i];
+        model.biases[j] -= 0.03 * delta;
+        model.outputWeights[j] -= 0.03 * error * hidden[j];
+      }
+      model.outputBias -= 0.03 * error;
+    }
+  }
+  return model;
 }
-
-function predictMLP(model, input) {
-  const { trestbps, chol, thalach } = input;
-  const l1 = [
-    Math.max(0, model.weights.layer1.trestbps * trestbps + model.weights.bias1),
-    Math.max(0, model.weights.layer1.chol * chol + model.weights.bias1),
-    Math.max(0, model.weights.layer1.thalach * thalach + model.weights.bias1)
-  ];
-  const z = l1[0] * model.weights.output.node[0] + l1[1] * model.weights.output.node[1] + l1[2] * model.weights.output.node[2] + model.weights.output.bias;
-  const pred = 1 / (1 + Math.exp(-z));
-  return pred >= 0.5 ? '1' : '0';
-}
-
+function predictMLP(model, input) { return forward(model, input).output >= 0.5 ? '1' : '0'; }
 module.exports = { trainMLP, predictMLP };

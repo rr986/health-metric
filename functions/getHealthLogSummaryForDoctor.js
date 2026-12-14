@@ -1,19 +1,18 @@
-const functions = require('firebase-functions');
+const functions = require('firebase-functions/v2/https');
+const { requireOwnUser } = require('./utils/callable');
 const admin = require('firebase-admin');
 const { decrypt } = require('./utils/encryption');
 
 const db = admin.firestore();
 
-exports.getHealthLogSummaryForDoctor = functions.https.onCall(async (data, context) => {
+exports.getHealthLogSummaryForDoctor = functions.onCall(async request => {
   try {
-    console.log('[DoctorSummary] Raw Data:', data);
 
-    const { patientId } = data.data || {};
+    const patientId = requireOwnUser(request, 'patientId');
 
-    console.log('[DoctorSummary] patientId:', patientId);
 
     if (!patientId) {
-      throw new functions.https.HttpsError('invalid-argument', 'Missing patient ID.');
+      throw new functions.HttpsError('invalid-argument', 'Missing patient ID.');
     }
 
     const ref = db.collection('users')
@@ -22,19 +21,17 @@ exports.getHealthLogSummaryForDoctor = functions.https.onCall(async (data, conte
       .orderBy('createdAt', 'desc')
       .limit(10);
 
-    console.log('[DoctorSummary] Querying Firestore:', ref.path);
 
     const snapshot = await ref.get();
 
     if (snapshot.empty) {
-      throw new functions.https.HttpsError('not-found', 'No health data found.');
+      throw new functions.HttpsError('not-found', 'No health data found.');
     }
 
     const logs = [];
 
     snapshot.forEach(doc => {
       const entry = doc.data();
-      console.log('[DoctorSummary] Decrypting entry:', entry);
       const decrypted = JSON.parse(decrypt(entry.encrypted, entry.iv));
       logs.push({
         ...decrypted,
@@ -42,7 +39,6 @@ exports.getHealthLogSummaryForDoctor = functions.https.onCall(async (data, conte
       });
     });
 
-    console.log('[DoctorSummary] Logs prepared:', logs);
 
     return {
       logs,
@@ -50,7 +46,8 @@ exports.getHealthLogSummaryForDoctor = functions.https.onCall(async (data, conte
     };
   } catch (err) {
     console.error('[DoctorSummary ERROR]', err);
-    throw new functions.https.HttpsError('internal', err.message || 'Unknown error occurred.');
+    if (err instanceof functions.HttpsError) throw err;
+    throw new functions.HttpsError('internal', 'Could not load health entries.');
   }
 });
 

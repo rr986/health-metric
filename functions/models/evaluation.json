@@ -1,0 +1,42 @@
+{
+  "seed": 546,
+  "datasetSha256": "ddb2996b2f4db2e00aad13f4518200179ff69f79093838e3c21ffa672ebec0f1",
+  "totalRows": 1025,
+  "skippedRows": 0,
+  "conflictingGroups": 0,
+  "uniqueRows": 302,
+  "trainingRows": 243,
+  "testRows": 59,
+  "majorityBaselineAccuracy": 0.5423728813559322,
+  "metrics": {
+    "naiveBayes": {
+      "accuracy": 0.6610169491525424,
+      "truePositive": 24,
+      "trueNegative": 15,
+      "falsePositive": 12,
+      "falseNegative": 8
+    },
+    "logisticRegression": {
+      "accuracy": 0.7627118644067796,
+      "truePositive": 27,
+      "trueNegative": 18,
+      "falsePositive": 9,
+      "falseNegative": 5
+    },
+    "mlp": {
+      "accuracy": 0.6779661016949152,
+      "truePositive": 17,
+      "trueNegative": 23,
+      "falsePositive": 4,
+      "falseNegative": 15
+    },
+    "randomForest": {
+      "accuracy": 0.711864406779661,
+      "truePositive": 24,
+      "trueNegative": 18,
+      "falsePositive": 9,
+      "falseNegative": 8
+    }
+  },
+  "limitations": "Educational classifier with three features. Exact duplicate feature groups are deduplicated; conflicting groups are excluded. Patient identifiers are unavailable, so patient-level independence cannot be established. Labels are dataset classes, not calibrated clinical risk."
+}

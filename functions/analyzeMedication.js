@@ -1,11 +1,12 @@
-const functions = require('firebase-functions');
+const functions = require('firebase-functions/v2/https');
+const { requireOwnUser } = require('./utils/callable');
 const admin = require('firebase-admin');
 const { decrypt } = require('./utils/encryption');
 
 const db = admin.firestore();
 
 const warningInteractions = {
-  betaBlocker: {
+  betablocker: {
     maxHR: 90
   },
   statin: {
@@ -16,14 +17,13 @@ const warningInteractions = {
   }
 };
 
-exports.analyzeMedication = functions.https.onCall(async (data, context) => {
-  const { prescriptions, uid } = data.data || {};
+exports.analyzeMedication = functions.onCall(async request => {
+  const uid = requireOwnUser(request);
+  const { prescriptions } = request.data || {};
 
-  console.log('[analyzeMedication] UID:', uid);
-  console.log('[analyzeMedication] Prescriptions:', prescriptions);
 
-  if (!uid || !Array.isArray(prescriptions)) {
-    throw new functions.https.HttpsError('invalid-argument', 'Missing UID or prescriptions must be an array.');
+  if (!uid || (!Array.isArray(prescriptions) || prescriptions.length > 50 || prescriptions.some(med => typeof med !== 'string' || !med.trim() || med.length > 100))) {
+    throw new functions.HttpsError('invalid-argument', 'Missing UID or prescriptions must be an array.');
   }
 
   const snapshot = await db
@@ -35,7 +35,7 @@ exports.analyzeMedication = functions.https.onCall(async (data, context) => {
     .get();
 
   if (snapshot.empty) {
-    throw new functions.https.HttpsError('not-found', 'No vitals found.');
+    throw new functions.HttpsError('not-found', 'No vitals found.');
   }
 
   const doc = snapshot.docs[0].data();
@@ -44,7 +44,7 @@ exports.analyzeMedication = functions.https.onCall(async (data, context) => {
   const issues = [];
 
   for (const med of prescriptions) {
-    const normMed = med.toLowerCase();
+    const normMed = med.trim().toLowerCase();
     const limits = warningInteractions[normMed];
     if (!limits) continue;
 
@@ -62,7 +62,7 @@ exports.analyzeMedication = functions.https.onCall(async (data, context) => {
   return {
     issues,
     message: issues.length
-      ? "Some medication interactions were flagged."
-      : "No obvious interactions found."
+      ? "Some illustrative rules matched. These are not validated medication interactions."
+      : "No illustrative rules matched. This is not a medication safety assessment."
   };
 });

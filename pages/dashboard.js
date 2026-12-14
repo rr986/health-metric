@@ -62,6 +62,7 @@ const Dashboard = () => {
   return (
     <div style={{ padding: '2rem', fontFamily: 'sans-serif' }}>
       <h1>Health Risk Dashboard</h1>
+      <p>Educational demo using sample data. Predictions are dataset classes, not clinical risk estimates or medical advice.</p>
 
       {user && <p><strong>Signed in as:</strong> {user.email}</p>}
 
@@ -76,8 +77,9 @@ const Dashboard = () => {
       </button>
 
       <div style={{ marginTop: '1rem' }}>
-        <label><strong>Select ML Algorithm:</strong></label>
+        <label htmlFor="prediction-method"><strong>Select ML Algorithm:</strong></label>
         <select
+          id="prediction-method"
           value={method}
           onChange={(e) => setMethod(e.target.value)}
           style={{ marginLeft: '0.5rem', padding: '0.3rem' }}

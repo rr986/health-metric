@@ -32,12 +32,12 @@ export default function Prescriptions() {
 
   return (
     <div style={{ padding: '2rem', maxWidth: '700px', margin: '0 auto' }}>
-      <h2>Medication Interaction Checker</h2>
-      <p>Enter a list of prescription names, separated by commas.</p>
+      <h2>Medication Rule Demo</h2>
+      <p>Educational example rules only, not an interaction checker. Supported rule labels: betaBlocker, statin, diuretic.</p>
 
       <input
         type="text"
-        placeholder="e.g. aspirin, advil"
+        placeholder="e.g. statin, diuretic"
         value={prescriptions}
         onChange={(e) => setPrescriptions(e.target.value)}
         style={{ width: '100%', padding: '0.6rem', marginBottom: '1rem' }}
@@ -58,7 +58,7 @@ export default function Prescriptions() {
               <ul style={{ paddingLeft: '1.2rem' }}>
                 {result.issues.map((issue, idx) => (
                   <li key={idx} style={{ marginBottom: '0.6rem' }}>
-                    <strong>{issue.name}:</strong> {issue.description}
+                    {issue}
                   </li>
                 ))}
               </ul>

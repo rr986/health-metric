@@ -1,0 +1,1963 @@
+{
+  "version": 1,
+  "datasetSha256": "ddb2996b2f4db2e00aad13f4518200179ff69f79093838e3c21ffa672ebec0f1",
+  "models": {
+    "naiveBayes": {
+      "model": {
+        "0": {
+          "trestbps": {
+            "mean": 0.5006006006006004,
+            "variance": 0.043738934129324544
+          },
+          "chol": {
+            "mean": 0.5079879879879879,
+            "variance": 0.02470976562147734
+          },
+          "thalach": {
+            "mean": 0.5058558558558561,
+            "variance": 0.025713548628606545
+          }
+        },
+        "1": {
+          "trestbps": {
+            "mean": 0.4451178451178451,
+            "variance": 0.028615334036209465
+          },
+          "chol": {
+            "mean": 0.4699999999999999,
+            "variance": 0.03306060606060606
+          },
+          "thalach": {
+            "mean": 0.6338744588744588,
+            "variance": 0.019889936001948987
+          }
+        }
+      },
+      "labelCounts": {
+        "0": 111,
+        "1": 132
+      }
+    },
+    "logisticRegression": {
+      "weights": {
+        "trestbps": -1.3829036744776457,
+        "chol": -1.1192745838466809,
+        "thalach": 4.012998120613819
+      },
+      "bias": -0.9145853879608621
+    },
+    "mlp": {
+      "weights": [
+        [
+          -0.09949944326699953,
+          0.17459868875379128,
+          0.21771283172047892
+        ],
+        [
+          -0.539467701346437,
+          -2.0143733541464055,
+          3.3963179263839507
+        ],
+        [
+          0.11158080526615781,
+          0.3486152974783595,
+          -0.4692689739009523
+        ],
+        [
+          0.28499455609941515,
+          -0.10840943884244565,
+          2.4022641603461454
+        ],
+        [
+          1.0479445410699153,
+          0.137374182137231,
+          -1.696541512515961
+        ],
+        [
+          -1.3900627624326285,
+          -0.14491823217015712,
+          2.1464294645179858
+        ]
+      ],
+      "biases": [
+        -0.15634187221287515,
+        -2.0016422295604404,
+        0.02989255630670677,
+        -1.333740712800816,
+        0.04978077234078836,
+        0.09692776616575006
+      ],
+      "outputWeights": [
+        0.05301454340988975,
+        1.5306955217645621,
+        -0.09030027759306196,
+        0.6939891044561491,
+        -0.4831921864471241,
+        0.7551965108781993
+      ],
+      "outputBias": 0.36182938088076916
+    },
+    "randomForest": {
+      "trees": [
+        {
+          "feature": "thalach",
+          "threshold": 0.575,
+          "left": {
+            "feature": "chol",
+            "threshold": 0.485,
+            "left": {
+              "feature": "trestbps",
+              "threshold": 0.2,
+              "left": {
+                "label": "1"
+              },
+              "right": {
+                "feature": "chol",
+                "threshold": 0.375,
+                "left": {
+                  "feature": "chol",
+                  "threshold": 0.32499999999999996,
+                  "left": {
+                    "label": "0"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                },
+                "right": {
+                  "feature": "chol",
+                  "threshold": 0.42833333333333334,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                }
+              }
+            },
+            "right": {
+              "feature": "trestbps",
+              "threshold": 0.24444444444444444,
+              "left": {
+                "label": "1"
+              },
+              "right": {
+                "feature": "trestbps",
+                "threshold": 0.5333333333333333,
+                "left": {
+                  "label": "0"
+                },
+                "right": {
+                  "feature": "trestbps",
+                  "threshold": 0.5666666666666667,
+                  "left": {
+                    "label": "0"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                }
+              }
+            }
+          },
+          "right": {
+            "feature": "thalach",
+            "threshold": 0.7678571428571428,
+            "left": {
+              "feature": "thalach",
+              "threshold": 0.7035714285714285,
+              "left": {
+                "feature": "trestbps",
+                "threshold": 0.6111111111111112,
+                "left": {
+                  "feature": "trestbps",
+                  "threshold": 0.4277777777777778,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                },
+                "right": {
+                  "feature": "chol",
+                  "threshold": 0.45333333333333337,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                }
+              },
+              "right": {
+                "feature": "chol",
+                "threshold": 0.525,
+                "left": {
+                  "feature": "chol",
+                  "threshold": 0.4066666666666667,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                },
+                "right": {
+                  "label": "0"
+                }
+              }
+            },
+            "right": {
+              "label": "1"
+            }
+          }
+        },
+        {
+          "feature": "chol",
+          "threshold": 0.485,
+          "left": {
+            "feature": "thalach",
+            "threshold": 0.6178571428571429,
+            "left": {
+              "feature": "trestbps",
+              "threshold": 0.711111111111111,
+              "left": {
+                "feature": "trestbps",
+                "threshold": 0.5888888888888888,
+                "left": {
+                  "feature": "chol",
+                  "threshold": 0.3333333333333333,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                },
+                "right": {
+                  "feature": "chol",
+                  "threshold": 0.44666666666666666,
+                  "left": {
+                    "label": "0"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                }
+              },
+              "right": {
+                "feature": "trestbps",
+                "threshold": 0.8333333333333333,
+                "left": {
+                  "label": "1"
+                },
+                "right": {
+                  "label": "1"
+                }
+              }
+            },
+            "right": {
+              "feature": "trestbps",
+              "threshold": 0.2777777777777778,
+              "left": {
+                "feature": "trestbps",
+                "threshold": 0.2111111111111111,
+                "left": {
+                  "label": "1"
+                },
+                "right": {
+                  "label": "0"
+                }
+              },
+              "right": {
+                "feature": "trestbps",
+                "threshold": 0.4388888888888889,
+                "left": {
+                  "label": "1"
+                },
+                "right": {
+                  "feature": "thalach",
+                  "threshold": 0.7464285714285714,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                }
+              }
+            }
+          },
+          "right": {
+            "feature": "thalach",
+            "threshold": 0.575,
+            "left": {
+              "feature": "chol",
+              "threshold": 0.5383333333333333,
+              "left": {
+                "label": "0"
+              },
+              "right": {
+                "feature": "thalach",
+                "threshold": 0.35357142857142854,
+                "left": {
+                  "label": "0"
+                },
+                "right": {
+                  "feature": "chol",
+                  "threshold": 0.595,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                }
+              }
+            },
+            "right": {
+              "feature": "chol",
+              "threshold": 0.6366666666666667,
+              "left": {
+                "feature": "thalach",
+                "threshold": 0.6392857142857142,
+                "left": {
+                  "feature": "chol",
+                  "threshold": 0.5983333333333334,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                },
+                "right": {
+                  "feature": "trestbps",
+                  "threshold": 0.43333333333333335,
+                  "left": {
+                    "label": "0"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                }
+              },
+              "right": {
+                "feature": "thalach",
+                "threshold": 0.6964285714285714,
+                "left": {
+                  "label": "1"
+                },
+                "right": {
+                  "label": "1"
+                }
+              }
+            }
+          }
+        },
+        {
+          "feature": "thalach",
+          "threshold": 0.55,
+          "left": {
+            "feature": "chol",
+            "threshold": 0.585,
+            "left": {
+              "feature": "chol",
+              "threshold": 0.56,
+              "left": {
+                "feature": "trestbps",
+                "threshold": 0.3833333333333333,
+                "left": {
+                  "feature": "trestbps",
+                  "threshold": 0.28888888888888886,
+                  "left": {
+                    "label": "0"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                },
+                "right": {
+                  "feature": "trestbps",
+                  "threshold": 0.43333333333333335,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                }
+              },
+              "right": {
+                "label": "1"
+              }
+            },
+            "right": {
+              "label": "0"
+            }
+          },
+          "right": {
+            "feature": "trestbps",
+            "threshold": 0.6777777777777778,
+            "left": {
+              "feature": "trestbps",
+              "threshold": 0.2611111111111111,
+              "left": {
+                "feature": "chol",
+                "threshold": 0.42666666666666664,
+                "left": {
+                  "feature": "chol",
+                  "threshold": 0.2816666666666666,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                },
+                "right": {
+                  "feature": "chol",
+                  "threshold": 0.495,
+                  "left": {
+                    "label": "0"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                }
+              },
+              "right": {
+                "feature": "thalach",
+                "threshold": 0.6107142857142858,
+                "left": {
+                  "feature": "thalach",
+                  "threshold": 0.5964285714285714,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                },
+                "right": {
+                  "feature": "trestbps",
+                  "threshold": 0.43333333333333335,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                }
+              }
+            },
+            "right": {
+              "feature": "chol",
+              "threshold": 0.5016666666666667,
+              "left": {
+                "label": "0"
+              },
+              "right": {
+                "label": "1"
+              }
+            }
+          }
+        },
+        {
+          "feature": "thalach",
+          "threshold": 0.5535714285714286,
+          "left": {
+            "feature": "trestbps",
+            "threshold": 0.5666666666666667,
+            "left": {
+              "feature": "chol",
+              "threshold": 0.6866666666666666,
+              "left": {
+                "feature": "trestbps",
+                "threshold": 0.4111111111111111,
+                "left": {
+                  "feature": "trestbps",
+                  "threshold": 0.2,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                },
+                "right": {
+                  "feature": "chol",
+                  "threshold": 0.5366666666666666,
+                  "left": {
+                    "label": "0"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                }
+              },
+              "right": {
+                "label": "0"
+              }
+            },
+            "right": {
+              "feature": "thalach",
+              "threshold": 0.5178571428571428,
+              "left": {
+                "label": "0"
+              },
+              "right": {
+                "feature": "thalach",
+                "threshold": 0.5285714285714286,
+                "left": {
+                  "label": "1"
+                },
+                "right": {
+                  "label": "0"
+                }
+              }
+            }
+          },
+          "right": {
+            "feature": "chol",
+            "threshold": 0.5983333333333334,
+            "left": {
+              "feature": "trestbps",
+              "threshold": 0.6777777777777778,
+              "left": {
+                "feature": "thalach",
+                "threshold": 0.5964285714285714,
+                "left": {
+                  "label": "1"
+                },
+                "right": {
+                  "feature": "thalach",
+                  "threshold": 0.6107142857142858,
+                  "left": {
+                    "label": "0"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                }
+              },
+              "right": {
+                "feature": "chol",
+                "threshold": 0.5016666666666667,
+                "left": {
+                  "label": "0"
+                },
+                "right": {
+                  "label": "1"
+                }
+              }
+            },
+            "right": {
+              "feature": "thalach",
+              "threshold": 0.6964285714285714,
+              "left": {
+                "feature": "chol",
+                "threshold": 0.9450000000000001,
+                "left": {
+                  "feature": "trestbps",
+                  "threshold": 0.40555555555555556,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                },
+                "right": {
+                  "label": "0"
+                }
+              },
+              "right": {
+                "feature": "trestbps",
+                "threshold": 0.5166666666666666,
+                "left": {
+                  "label": "1"
+                },
+                "right": {
+                  "feature": "thalach",
+                  "threshold": 0.7285714285714286,
+                  "left": {
+                    "label": "0"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "feature": "thalach",
+          "threshold": 0.5535714285714286,
+          "left": {
+            "feature": "trestbps",
+            "threshold": 0.2,
+            "left": {
+              "label": "1"
+            },
+            "right": {
+              "feature": "chol",
+              "threshold": 0.42833333333333334,
+              "left": {
+                "feature": "chol",
+                "threshold": 0.41833333333333333,
+                "left": {
+                  "feature": "thalach",
+                  "threshold": 0.31785714285714284,
+                  "left": {
+                    "label": "0"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                },
+                "right": {
+                  "label": "1"
+                }
+              },
+              "right": {
+                "feature": "thalach",
+                "threshold": 0.3607142857142857,
+                "left": {
+                  "label": "0"
+                },
+                "right": {
+                  "feature": "thalach",
+                  "threshold": 0.3857142857142857,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                }
+              }
+            }
+          },
+          "right": {
+            "feature": "chol",
+            "threshold": 0.4083333333333333,
+            "left": {
+              "feature": "trestbps",
+              "threshold": 0.47777777777777775,
+              "left": {
+                "feature": "chol",
+                "threshold": 0.25666666666666665,
+                "left": {
+                  "label": "1"
+                },
+                "right": {
+                  "label": "1"
+                }
+              },
+              "right": {
+                "feature": "thalach",
+                "threshold": 0.6821428571428572,
+                "left": {
+                  "feature": "trestbps",
+                  "threshold": 0.5111111111111111,
+                  "left": {
+                    "label": "0"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                },
+                "right": {
+                  "label": "1"
+                }
+              }
+            },
+            "right": {
+              "feature": "trestbps",
+              "threshold": 0.8055555555555556,
+              "left": {
+                "feature": "chol",
+                "threshold": 0.43833333333333335,
+                "left": {
+                  "feature": "trestbps",
+                  "threshold": 0.5,
+                  "left": {
+                    "label": "0"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                },
+                "right": {
+                  "feature": "chol",
+                  "threshold": 0.5116666666666667,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                }
+              },
+              "right": {
+                "feature": "chol",
+                "threshold": 0.595,
+                "left": {
+                  "label": "0"
+                },
+                "right": {
+                  "label": "0"
+                }
+              }
+            }
+          }
+        },
+        {
+          "feature": "thalach",
+          "threshold": 0.5535714285714286,
+          "left": {
+            "feature": "trestbps",
+            "threshold": 0.2,
+            "left": {
+              "label": "1"
+            },
+            "right": {
+              "feature": "chol",
+              "threshold": 0.4866666666666667,
+              "left": {
+                "feature": "chol",
+                "threshold": 0.4766666666666667,
+                "left": {
+                  "feature": "thalach",
+                  "threshold": 0.35357142857142854,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                },
+                "right": {
+                  "label": "1"
+                }
+              },
+              "right": {
+                "feature": "thalach",
+                "threshold": 0.35357142857142854,
+                "left": {
+                  "label": "0"
+                },
+                "right": {
+                  "feature": "thalach",
+                  "threshold": 0.49642857142857144,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                }
+              }
+            }
+          },
+          "right": {
+            "feature": "chol",
+            "threshold": 0.42666666666666664,
+            "left": {
+              "feature": "trestbps",
+              "threshold": 0.5444444444444445,
+              "left": {
+                "feature": "thalach",
+                "threshold": 0.7535714285714286,
+                "left": {
+                  "label": "1"
+                },
+                "right": {
+                  "feature": "thalach",
+                  "threshold": 0.7964285714285715,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                }
+              },
+              "right": {
+                "feature": "thalach",
+                "threshold": 0.625,
+                "left": {
+                  "feature": "trestbps",
+                  "threshold": 0.7222222222222222,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                },
+                "right": {
+                  "feature": "thalach",
+                  "threshold": 0.775,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                }
+              }
+            },
+            "right": {
+              "feature": "chol",
+              "threshold": 0.44166666666666665,
+              "left": {
+                "feature": "thalach",
+                "threshold": 0.675,
+                "left": {
+                  "label": "0"
+                },
+                "right": {
+                  "label": "0"
+                }
+              },
+              "right": {
+                "feature": "chol",
+                "threshold": 0.475,
+                "left": {
+                  "feature": "chol",
+                  "threshold": 0.44666666666666666,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                },
+                "right": {
+                  "feature": "chol",
+                  "threshold": 0.4816666666666667,
+                  "left": {
+                    "label": "0"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "feature": "thalach",
+          "threshold": 0.5535714285714286,
+          "left": {
+            "feature": "trestbps",
+            "threshold": 0.25555555555555554,
+            "left": {
+              "feature": "thalach",
+              "threshold": 0.5,
+              "left": {
+                "label": "1"
+              },
+              "right": {
+                "label": "1"
+              }
+            },
+            "right": {
+              "feature": "trestbps",
+              "threshold": 0.9555555555555555,
+              "left": {
+                "feature": "chol",
+                "threshold": 0.31666666666666665,
+                "left": {
+                  "label": "0"
+                },
+                "right": {
+                  "feature": "chol",
+                  "threshold": 0.485,
+                  "left": {
+                    "label": "0"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                }
+              },
+              "right": {
+                "label": "1"
+              }
+            }
+          },
+          "right": {
+            "feature": "chol",
+            "threshold": 0.4066666666666666,
+            "left": {
+              "feature": "trestbps",
+              "threshold": 0.5444444444444445,
+              "left": {
+                "feature": "trestbps",
+                "threshold": 0.4277777777777778,
+                "left": {
+                  "feature": "trestbps",
+                  "threshold": 0.3888888888888889,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                },
+                "right": {
+                  "label": "1"
+                }
+              },
+              "right": {
+                "feature": "thalach",
+                "threshold": 0.6142857142857143,
+                "left": {
+                  "label": "0"
+                },
+                "right": {
+                  "label": "1"
+                }
+              }
+            },
+            "right": {
+              "feature": "thalach",
+              "threshold": 0.7464285714285714,
+              "left": {
+                "feature": "thalach",
+                "threshold": 0.7285714285714286,
+                "left": {
+                  "feature": "trestbps",
+                  "threshold": 0.2111111111111111,
+                  "left": {
+                    "label": "0"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                },
+                "right": {
+                  "label": "0"
+                }
+              },
+              "right": {
+                "feature": "trestbps",
+                "threshold": 0.4111111111111111,
+                "left": {
+                  "label": "0"
+                },
+                "right": {
+                  "feature": "trestbps",
+                  "threshold": 0.6222222222222222,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "feature": "thalach",
+          "threshold": 0.5392857142857143,
+          "left": {
+            "feature": "trestbps",
+            "threshold": 0.17777777777777776,
+            "left": {
+              "label": "1"
+            },
+            "right": {
+              "feature": "chol",
+              "threshold": 0.5516666666666667,
+              "left": {
+                "feature": "thalach",
+                "threshold": 0.5035714285714286,
+                "left": {
+                  "feature": "thalach",
+                  "threshold": 0.28214285714285714,
+                  "left": {
+                    "label": "0"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                },
+                "right": {
+                  "label": "0"
+                }
+              },
+              "right": {
+                "label": "0"
+              }
+            }
+          },
+          "right": {
+            "feature": "thalach",
+            "threshold": 0.7678571428571428,
+            "left": {
+              "feature": "thalach",
+              "threshold": 0.6392857142857142,
+              "left": {
+                "feature": "chol",
+                "threshold": 1.0016666666666667,
+                "left": {
+                  "feature": "trestbps",
+                  "threshold": 0.8333333333333333,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                },
+                "right": {
+                  "label": "0"
+                }
+              },
+              "right": {
+                "feature": "trestbps",
+                "threshold": 0.5666666666666667,
+                "left": {
+                  "feature": "chol",
+                  "threshold": 0.5566666666666666,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                },
+                "right": {
+                  "feature": "thalach",
+                  "threshold": 0.6642857142857143,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                }
+              }
+            },
+            "right": {
+              "feature": "trestbps",
+              "threshold": 0.6666666666666667,
+              "left": {
+                "label": "1"
+              },
+              "right": {
+                "label": "1"
+              }
+            }
+          }
+        },
+        {
+          "feature": "thalach",
+          "threshold": 0.5535714285714286,
+          "left": {
+            "feature": "trestbps",
+            "threshold": 0.2,
+            "left": {
+              "label": "1"
+            },
+            "right": {
+              "feature": "chol",
+              "threshold": 0.6950000000000001,
+              "left": {
+                "feature": "chol",
+                "threshold": 0.21166666666666667,
+                "left": {
+                  "label": "1"
+                },
+                "right": {
+                  "feature": "chol",
+                  "threshold": 0.36333333333333334,
+                  "left": {
+                    "label": "0"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                }
+              },
+              "right": {
+                "label": "0"
+              }
+            }
+          },
+          "right": {
+            "feature": "chol",
+            "threshold": 0.5249999999999999,
+            "left": {
+              "feature": "trestbps",
+              "threshold": 0.6777777777777778,
+              "left": {
+                "feature": "trestbps",
+                "threshold": 0.4277777777777778,
+                "left": {
+                  "feature": "chol",
+                  "threshold": 0.36833333333333335,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                },
+                "right": {
+                  "feature": "trestbps",
+                  "threshold": 0.48333333333333334,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                }
+              },
+              "right": {
+                "label": "0"
+              }
+            },
+            "right": {
+              "feature": "chol",
+              "threshold": 1.0433333333333334,
+              "left": {
+                "feature": "thalach",
+                "threshold": 0.6964285714285714,
+                "left": {
+                  "feature": "chol",
+                  "threshold": 0.5616666666666668,
+                  "left": {
+                    "label": "0"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                },
+                "right": {
+                  "feature": "chol",
+                  "threshold": 0.5866666666666667,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                }
+              },
+              "right": {
+                "label": "1"
+              }
+            }
+          }
+        },
+        {
+          "feature": "thalach",
+          "threshold": 0.5535714285714286,
+          "left": {
+            "feature": "chol",
+            "threshold": 0.20666666666666667,
+            "left": {
+              "label": "1"
+            },
+            "right": {
+              "feature": "trestbps",
+              "threshold": 0.2,
+              "left": {
+                "label": "1"
+              },
+              "right": {
+                "feature": "trestbps",
+                "threshold": 0.4111111111111111,
+                "left": {
+                  "label": "0"
+                },
+                "right": {
+                  "feature": "trestbps",
+                  "threshold": 0.5944444444444444,
+                  "left": {
+                    "label": "0"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                }
+              }
+            }
+          },
+          "right": {
+            "feature": "trestbps",
+            "threshold": 0.9444444444444444,
+            "left": {
+              "feature": "chol",
+              "threshold": 0.5983333333333334,
+              "left": {
+                "feature": "chol",
+                "threshold": 0.245,
+                "left": {
+                  "label": "0"
+                },
+                "right": {
+                  "feature": "trestbps",
+                  "threshold": 0.45555555555555555,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                }
+              },
+              "right": {
+                "feature": "chol",
+                "threshold": 0.645,
+                "left": {
+                  "label": "0"
+                },
+                "right": {
+                  "feature": "thalach",
+                  "threshold": 0.6821428571428572,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                }
+              }
+            },
+            "right": {
+              "label": "0"
+            }
+          }
+        },
+        {
+          "feature": "thalach",
+          "threshold": 0.5535714285714286,
+          "left": {
+            "feature": "chol",
+            "threshold": 0.44999999999999996,
+            "left": {
+              "feature": "chol",
+              "threshold": 0.35833333333333334,
+              "left": {
+                "feature": "trestbps",
+                "threshold": 0.23333333333333334,
+                "left": {
+                  "label": "0"
+                },
+                "right": {
+                  "feature": "thalach",
+                  "threshold": 0.34285714285714286,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                }
+              },
+              "right": {
+                "feature": "trestbps",
+                "threshold": 0.3611111111111111,
+                "left": {
+                  "label": "1"
+                },
+                "right": {
+                  "label": "1"
+                }
+              }
+            },
+            "right": {
+              "feature": "trestbps",
+              "threshold": 0.24444444444444444,
+              "left": {
+                "feature": "chol",
+                "threshold": 0.5666666666666667,
+                "left": {
+                  "label": "1"
+                },
+                "right": {
+                  "label": "0"
+                }
+              },
+              "right": {
+                "feature": "chol",
+                "threshold": 0.5366666666666666,
+                "left": {
+                  "label": "0"
+                },
+                "right": {
+                  "feature": "chol",
+                  "threshold": 0.6950000000000001,
+                  "left": {
+                    "label": "0"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                }
+              }
+            }
+          },
+          "right": {
+            "feature": "trestbps",
+            "threshold": 0.6555555555555556,
+            "left": {
+              "feature": "chol",
+              "threshold": 0.5466666666666666,
+              "left": {
+                "feature": "chol",
+                "threshold": 0.3416666666666667,
+                "left": {
+                  "feature": "trestbps",
+                  "threshold": 0.5444444444444445,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                },
+                "right": {
+                  "feature": "thalach",
+                  "threshold": 0.7464285714285714,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                }
+              },
+              "right": {
+                "feature": "chol",
+                "threshold": 0.6699999999999999,
+                "left": {
+                  "feature": "chol",
+                  "threshold": 0.5983333333333334,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                },
+                "right": {
+                  "feature": "trestbps",
+                  "threshold": 0.4222222222222222,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                }
+              }
+            },
+            "right": {
+              "feature": "thalach",
+              "threshold": 0.7,
+              "left": {
+                "feature": "thalach",
+                "threshold": 0.575,
+                "left": {
+                  "label": "0"
+                },
+                "right": {
+                  "feature": "chol",
+                  "threshold": 0.5683333333333334,
+                  "left": {
+                    "label": "0"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                }
+              },
+              "right": {
+                "feature": "trestbps",
+                "threshold": 0.6777777777777778,
+                "left": {
+                  "label": "1"
+                },
+                "right": {
+                  "label": "1"
+                }
+              }
+            }
+          }
+        },
+        {
+          "feature": "thalach",
+          "threshold": 0.5535714285714286,
+          "left": {
+            "feature": "chol",
+            "threshold": 0.425,
+            "left": {
+              "feature": "chol",
+              "threshold": 0.39666666666666667,
+              "left": {
+                "feature": "trestbps",
+                "threshold": 0.5277777777777778,
+                "left": {
+                  "feature": "trestbps",
+                  "threshold": 0.28888888888888886,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                },
+                "right": {
+                  "label": "0"
+                }
+              },
+              "right": {
+                "feature": "trestbps",
+                "threshold": 0.6222222222222222,
+                "left": {
+                  "label": "1"
+                },
+                "right": {
+                  "label": "1"
+                }
+              }
+            },
+            "right": {
+              "feature": "chol",
+              "threshold": 0.585,
+              "left": {
+                "feature": "trestbps",
+                "threshold": 0.7,
+                "left": {
+                  "feature": "trestbps",
+                  "threshold": 0.4111111111111111,
+                  "left": {
+                    "label": "0"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                },
+                "right": {
+                  "label": "1"
+                }
+              },
+              "right": {
+                "label": "0"
+              }
+            }
+          },
+          "right": {
+            "feature": "thalach",
+            "threshold": 0.7464285714285714,
+            "left": {
+              "feature": "trestbps",
+              "threshold": 0.43333333333333335,
+              "left": {
+                "feature": "thalach",
+                "threshold": 0.6035714285714286,
+                "left": {
+                  "feature": "chol",
+                  "threshold": 0.475,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                },
+                "right": {
+                  "feature": "thalach",
+                  "threshold": 0.7178571428571429,
+                  "left": {
+                    "label": "0"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                }
+              },
+              "right": {
+                "feature": "chol",
+                "threshold": 0.4116666666666666,
+                "left": {
+                  "feature": "chol",
+                  "threshold": 0.345,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                },
+                "right": {
+                  "feature": "thalach",
+                  "threshold": 0.7285714285714286,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                }
+              }
+            },
+            "right": {
+              "feature": "trestbps",
+              "threshold": 0.6666666666666667,
+              "left": {
+                "label": "1"
+              },
+              "right": {
+                "label": "0"
+              }
+            }
+          }
+        },
+        {
+          "feature": "chol",
+          "threshold": 0.575,
+          "left": {
+            "feature": "thalach",
+            "threshold": 0.5535714285714286,
+            "left": {
+              "feature": "chol",
+              "threshold": 0.5366666666666666,
+              "left": {
+                "feature": "trestbps",
+                "threshold": 0.3944444444444445,
+                "left": {
+                  "feature": "trestbps",
+                  "threshold": 0.23333333333333334,
+                  "left": {
+                    "label": "0"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                },
+                "right": {
+                  "feature": "chol",
+                  "threshold": 0.48333333333333334,
+                  "left": {
+                    "label": "0"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                }
+              },
+              "right": {
+                "feature": "trestbps",
+                "threshold": 0.6111111111111112,
+                "left": {
+                  "feature": "chol",
+                  "threshold": 0.5483333333333333,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                },
+                "right": {
+                  "label": "1"
+                }
+              }
+            },
+            "right": {
+              "feature": "trestbps",
+              "threshold": 0.6777777777777778,
+              "left": {
+                "feature": "trestbps",
+                "threshold": 0.26666666666666666,
+                "left": {
+                  "feature": "trestbps",
+                  "threshold": 0.18333333333333335,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                },
+                "right": {
+                  "feature": "trestbps",
+                  "threshold": 0.6555555555555556,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                }
+              },
+              "right": {
+                "feature": "trestbps",
+                "threshold": 0.7166666666666667,
+                "left": {
+                  "label": "0"
+                },
+                "right": {
+                  "label": "1"
+                }
+              }
+            }
+          },
+          "right": {
+            "feature": "chol",
+            "threshold": 0.7833333333333334,
+            "left": {
+              "feature": "thalach",
+              "threshold": 0.575,
+              "left": {
+                "feature": "thalach",
+                "threshold": 0.3642857142857143,
+                "left": {
+                  "label": "0"
+                },
+                "right": {
+                  "feature": "trestbps",
+                  "threshold": 0.5666666666666667,
+                  "left": {
+                    "label": "0"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                }
+              },
+              "right": {
+                "feature": "chol",
+                "threshold": 0.6466666666666667,
+                "left": {
+                  "feature": "thalach",
+                  "threshold": 0.6392857142857142,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                },
+                "right": {
+                  "label": "1"
+                }
+              }
+            },
+            "right": {
+              "feature": "thalach",
+              "threshold": 0.6000000000000001,
+              "left": {
+                "label": "1"
+              },
+              "right": {
+                "label": "1"
+              }
+            }
+          }
+        },
+        {
+          "feature": "thalach",
+          "threshold": 0.575,
+          "left": {
+            "feature": "chol",
+            "threshold": 0.445,
+            "left": {
+              "feature": "chol",
+              "threshold": 0.375,
+              "left": {
+                "feature": "thalach",
+                "threshold": 0.46071428571428574,
+                "left": {
+                  "feature": "chol",
+                  "threshold": 0.2583333333333333,
+                  "left": {
+                    "label": "0"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                },
+                "right": {
+                  "feature": "thalach",
+                  "threshold": 0.55,
+                  "left": {
+                    "label": "0"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                }
+              },
+              "right": {
+                "feature": "thalach",
+                "threshold": 0.45357142857142857,
+                "left": {
+                  "label": "0"
+                },
+                "right": {
+                  "feature": "thalach",
+                  "threshold": 0.5464285714285715,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                }
+              }
+            },
+            "right": {
+              "feature": "chol",
+              "threshold": 0.6950000000000001,
+              "left": {
+                "feature": "chol",
+                "threshold": 0.6883333333333334,
+                "left": {
+                  "feature": "chol",
+                  "threshold": 0.585,
+                  "left": {
+                    "label": "0"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                },
+                "right": {
+                  "label": "1"
+                }
+              },
+              "right": {
+                "label": "0"
+              }
+            }
+          },
+          "right": {
+            "feature": "chol",
+            "threshold": 0.5116666666666667,
+            "left": {
+              "feature": "thalach",
+              "threshold": 0.6821428571428572,
+              "left": {
+                "feature": "chol",
+                "threshold": 0.42500000000000004,
+                "left": {
+                  "feature": "thalach",
+                  "threshold": 0.6178571428571429,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                },
+                "right": {
+                  "feature": "thalach",
+                  "threshold": 0.6607142857142857,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                }
+              },
+              "right": {
+                "feature": "trestbps",
+                "threshold": 0.26666666666666666,
+                "left": {
+                  "feature": "thalach",
+                  "threshold": 0.7571428571428571,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                },
+                "right": {
+                  "feature": "trestbps",
+                  "threshold": 0.45555555555555555,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                }
+              }
+            },
+            "right": {
+              "feature": "trestbps",
+              "threshold": 0.2611111111111111,
+              "left": {
+                "label": "0"
+              },
+              "right": {
+                "feature": "thalach",
+                "threshold": 0.6464285714285715,
+                "left": {
+                  "feature": "chol",
+                  "threshold": 0.6383333333333334,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                },
+                "right": {
+                  "feature": "trestbps",
+                  "threshold": 0.3833333333333333,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "feature": "thalach",
+          "threshold": 0.5535714285714286,
+          "left": {
+            "feature": "trestbps",
+            "threshold": 0.45555555555555555,
+            "left": {
+              "feature": "chol",
+              "threshold": 0.6799999999999999,
+              "left": {
+                "feature": "trestbps",
+                "threshold": 0.37222222222222223,
+                "left": {
+                  "feature": "thalach",
+                  "threshold": 0.4357142857142857,
+                  "left": {
+                    "label": "0"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                },
+                "right": {
+                  "feature": "chol",
+                  "threshold": 0.6433333333333333,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                }
+              },
+              "right": {
+                "label": "0"
+              }
+            },
+            "right": {
+              "feature": "trestbps",
+              "threshold": 0.6777777777777778,
+              "left": {
+                "feature": "trestbps",
+                "threshold": 0.6444444444444444,
+                "left": {
+                  "feature": "chol",
+                  "threshold": 0.35833333333333334,
+                  "left": {
+                    "label": "0"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                },
+                "right": {
+                  "feature": "chol",
+                  "threshold": 0.42833333333333334,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                }
+              },
+              "right": {
+                "label": "0"
+              }
+            }
+          },
+          "right": {
+            "feature": "chol",
+            "threshold": 0.6883333333333334,
+            "left": {
+              "feature": "chol",
+              "threshold": 0.5783333333333334,
+              "left": {
+                "feature": "trestbps",
+                "threshold": 0.6777777777777778,
+                "left": {
+                  "feature": "thalach",
+                  "threshold": 0.7464285714285714,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "1"
+                  }
+                },
+                "right": {
+                  "label": "0"
+                }
+              },
+              "right": {
+                "feature": "trestbps",
+                "threshold": 0.5444444444444445,
+                "left": {
+                  "feature": "chol",
+                  "threshold": 0.6416666666666666,
+                  "left": {
+                    "label": "0"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                },
+                "right": {
+                  "feature": "thalach",
+                  "threshold": 0.6964285714285714,
+                  "left": {
+                    "label": "1"
+                  },
+                  "right": {
+                    "label": "0"
+                  }
+                }
+              }
+            },
+            "right": {
+              "label": "1"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,25 +1,17 @@
-import { initializeApp } from 'firebase/app';
-import { getAuth } from 'firebase/auth';
-import { getFunctions } from 'firebase/functions';
-
+import { getApp, getApps, initializeApp } from 'firebase/app';
+import { getAuth, connectAuthEmulator } from 'firebase/auth';
+import { getFunctions, connectFunctionsEmulator } from 'firebase/functions';
 const firebaseConfig = {
-  apiKey: "AIzaSyC7QddNF9aW_ftUK8HNfO_Q6kP5BYqYA8c",
-  authDomain: "health-metric-manager.firebaseapp.com",
-  projectId: "health-metric-manager",
-  storageBucket: "health-metric-manager.firebasestorage.app",
-  messagingSenderId: "66432197845",
-  appId: "1:66432197845:web:298aa6e8a53b6036fc6e5c"
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || 'demo-api-key',
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN || 'demo-health-metric.firebaseapp.com',
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || 'demo-health-metric',
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID || 'demo-health-metric',
 };
-
-const app = initializeApp(firebaseConfig);
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const functions = getFunctions(app, 'us-central1');
-
-// Optional: Use local emulator if needed
-// import { connectFunctionsEmulator } from 'firebase/functions';
-// if (process.env.NODE_ENV === 'development') {
-//   connectFunctionsEmulator(functions, 'localhost', 5001);
-// }
-
+if (typeof window !== 'undefined' && process.env.NEXT_PUBLIC_USE_FIREBASE_EMULATORS === 'true') {
+  if (!auth.emulatorConfig) connectAuthEmulator(auth, 'http://127.0.0.1:9099');
+  connectFunctionsEmulator(functions, '127.0.0.1', 5001);
+}
 export { app, auth, functions };
-
